@@ -12,7 +12,11 @@ services:
   # DELUGEVPN
   # ----------------------------------------
   arch-delugevpn:
-    image: binhex/arch-delugevpn
+    image: mediabox-delugevpn:pia-workaround
+    build: ./docker/delugevpn
+    pull_policy: build
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
     container_name: delugevpn
     restart: unless-stopped
     network_mode: "bridge"
@@ -137,6 +141,7 @@ services:
   # PLEX (Intel Arc HW Transcode)
   # ----------------------------------------
   plex:
+    cpus: 8.0
     image: plexinc/pms-docker:${PMSTAG}
     container_name: plex
     restart: unless-stopped
